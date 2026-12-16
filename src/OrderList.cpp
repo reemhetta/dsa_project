@@ -68,7 +68,7 @@ void OrderList::displayReceipt(int customerID, bool todayOnly) const
         current = current->next;
     }
 
-    // ---------- ending ----------
+    // table ending
     cout << "---------------------------------------------------\n";
     if ( count == 0 && todayOnly ) cout << "No orders to display today\n";
     else if ( count == 0 ) cout << "No orders to display\n";
