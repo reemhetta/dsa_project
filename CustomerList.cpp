@@ -75,7 +75,7 @@ bool CustomerList::loginCustomer(string username, string password)
     return false;
 }
 
-//sign out
+//signing out
 void CustomerList::logoutCustomer()
 {
     if (currentCustomer == NULL)
@@ -123,7 +123,6 @@ Customer* CustomerList::getCurrentCustomer()
     return currentCustomer;
 }
 
-//destructor: delete every node
 CustomerList::~CustomerList()
 {
     while (head != NULL)
