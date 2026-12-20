@@ -1,9 +1,8 @@
 #ifndef ORDERLIST_H
 #define ORDERLIST_H
 
-#include <iostream>
 #include "Order.h"
-#include "Product.h"
+#include "ProductList.h"
 using namespace std;
 
 class OrderList
