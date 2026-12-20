@@ -11,8 +11,8 @@ private:
     string name;
     double price;
     int stock;    // stock quantities
-    char sizes[3]; // available sizes: 'S', 'M', 'L
-    int sizeCount;
+    string sizes;
+
 
 public:
     Product();

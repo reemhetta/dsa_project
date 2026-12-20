@@ -53,6 +53,7 @@ ProductList::~ProductList(){
 
 
 Product* ProductList::searchProduct(const string& id){
+
     Node* current = head;                  
 
     while (current != 0){
@@ -186,8 +187,8 @@ void ProductList::deleteProduct(const string& id){
     }
 
     // the product is the first node
-    if (head->data.getId() == id)
-    {
+    if (head->data.getId() == id){
+        
         Node* temp = head;                        
         head = head->next;
         delete temp;
