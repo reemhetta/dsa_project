@@ -18,23 +18,29 @@ private:
     Node *head;
     int nextId;
     string makeId(); 
-    friend class FileManager;  
+    bool sizesAreValid(const string& sizes) const;
+
     
 public:
     ProductList();
     ~ProductList();
    
     void addProduct(const Product &other); //adds an already created product object to the linked list
-    string addProduct(const string& name, double price, int stock, const string& sizes);
+    void addProduct(const string& name, double price, int stock, const string& sizes);
     
+    Product* searchProduct(const string& id);
+
     
     void displayAllProducts() const;
     void displayAvailableProducts() const;
     
-    bool deleteProduct(const string& id);
-    Product* searchProduct(const string& id);
-   bool updateProduct(const string& id, const string& name, double price, int stock, const string& sizes);
+    void deleteProduct(const string& id); 
+    
  
+    void updateName(const string& id, const string& newName);
+    void updatePrice(const string& id, double newPrice);
+    void updateStock(const string& id, int newStock);
+    void updateSizes(const string& id, const string& newSizes);
 };
 
 #endif
