@@ -3,24 +3,21 @@
 #define CUSTOMER_H
 #include <iostream>
 #include <string>
+#include "user.h"
 using namespace std;
 
-class Customer
+class Customer: public user
 {
 private:
     int customerID;
-    string username;
-    string password;
 
 public:
     Customer();
-    Customer(int id, string user, string pass);
+    Customer(int id, string uname, string pass);
 
-    int getCustomerID();
-    string getUsername();
-    string getPassword();
-
-    void displayCustomer();
+    int getCustomerID() const;
+    
+    void display() const;
 };
 
 #endif
