@@ -5,8 +5,7 @@
 
 
 // Checks the sizes 
-static bool sizesAreValid(const string& sizes)
-{
+bool ProductList::sizesAreValid(const string& sizes) const{
     if (sizes == "-"){
          return true;
     }     
@@ -26,6 +25,20 @@ static bool sizesAreValid(const string& sizes)
 }
 
 
+string ProductList::makeId(){
+
+    string id = "P" + to_string(nextId);
+    while (searchProduct(id) != 0)     
+    {
+        nextId++;                            
+        id = "P" + to_string(nextId);
+    }
+    nextId++;                            
+    return id;
+}
+
+
+
 ProductList::ProductList() : head(0), nextId(3001) {}
 
 ProductList::~ProductList(){
@@ -39,12 +52,11 @@ ProductList::~ProductList(){
 
 
 
-Product* ProductList::searchProduct(const string& id)
-{
+Product* ProductList::searchProduct(const string& id){
     Node* current = head;                  
 
-    while (current != 0)                   
-    {
+    while (current != 0){
+
         if (current->data.getId() == id){  
             return &current->data;  
         }  
@@ -57,8 +69,10 @@ Product* ProductList::searchProduct(const string& id)
 
 
 
-void ProductList::addProduct(const Product &other)
-{
+
+//adds an already created product object to the linked list
+void ProductList::addProduct(const Product &other){
+
     Node* newNode = new Node(other);
 
     if (head == 0){        
@@ -66,54 +80,42 @@ void ProductList::addProduct(const Product &other)
     }
 
     else {
-
         Node* current = head;
-        while (current->next != 0)           
+
+        while (current->next != 0){           
             current = current->next;
+        }  
+
         current->next = newNode;                     
     }
 }
 
 
 
-string ProductList::makeId()
-{
-    string id = "P" + to_string(nextId);
-    while (searchProduct(id) != 0)     
-    {
-        nextId++;                            
-        id = "P" + to_string(nextId);
-    }
-    nextId++;                            
-    return id;
-}
-
-
-
 
 // add new product
-string ProductList::addProduct(const string& name, double price, int stock, const string& sizes){
+void ProductList::addProduct(const string& name, double price, int stock, const string& sizes){
 
     if (name == ""){
-        cout << "Error: the name cannot be empty\n";
-        return "";
+        cout << "Product not added: the name cannot be empty \n";
+        return;
     }
     if (price <= 0){
-        cout << "Error: the price must be greater than 0\n";
-        return "";
+        cout << "Product not added: the price must be greater than 0 \n";
+        return;
     }
     if (stock < 0){
-        cout << "Error: the stock cannot be negative\n";
-        return "";
+        cout << "Product not added: the stock cannot be negative \n";
+        return;
     }
     if (!sizesAreValid(sizes)){
-        cout << "Error: sizes must be - or up to 3 letters from S, M, L (example: SML)\n";
-        return "";
+        cout << "Product not added: sizes must be - or up to 3 letters from S, M, L (example: SML) \n";
+        return;
     }
 
     string id = makeId();
     addProduct(Product(id, name, price, stock, sizes));
-    return id;
+    cout << "Product added successfully with ID " << id << " \n";
 }
 
 
@@ -157,10 +159,10 @@ void ProductList::displayAvailableProducts() const{
 
     cout << "---------------------------------------------------------------\n";
 
-      while (temp != nullptr)
-    {
-        if (temp->data.getStock() > 0)
-        {
+      while (temp != nullptr){
+
+        if (temp->data.getStock() > 0){
+
             temp->data.display();
             found = true;
         }
@@ -176,11 +178,11 @@ void ProductList::displayAvailableProducts() const{
 
 
 // Delete a product by ID
-bool ProductList::deleteProduct(const string& id)
-{
+void ProductList::deleteProduct(const string& id){
     // empty list
     if (head == nullptr){ 
-        return false;  
+        cout << "Product not deleted: there are no products \n";
+        return;  
     }
 
     // the product is the first node
@@ -189,22 +191,93 @@ bool ProductList::deleteProduct(const string& id)
         Node* temp = head;                        
         head = head->next;
         delete temp;
-        return true;
+        cout << "Product " << id << " was deleted successfully \n";
+        return;
     }
 
 
     Node* cur = head;
-    while (cur->next != nullptr)
-    {
+    while (cur->next != nullptr){
+
         if (cur->next->data.getId() == id){
+
             Node* temp = cur->next;            
             cur->next = temp->next;             
             delete temp;
-            return true;
+
+            cout << "Product " << id << " was deleted successfully \n";
+            return;
         }
         cur = cur->next;                      
     }
-    return false;                               
+    cout << "Product not deleted: no product found with ID " << id << " \n";
 }
 
 
+
+
+void ProductList::updateName(const string& id, const string& newName){
+    Product* p = searchProduct(id);
+    if (p == 0){
+
+        cout << "Name not updated: no product found with ID " << id << "\n";
+        return;
+    }                   
+    if (newName == ""){
+        cout << "Name not updated: the name cannot be empty \n";
+        return;
+    }               
+    p->setName(newName);
+    cout << "Name of product " << id << " was updated successfully \n";
+}
+
+
+void ProductList::updatePrice(const string& id, double newPrice){
+    Product* p = searchProduct(id);
+    if (p == 0){ 
+        cout << "Price not updated: no product found with ID " << id << " \n";
+        return;
+    }
+
+    if (newPrice <= 0){
+        cout << "Price not updated: the price must be greater than 0 \n";
+        return;
+    }
+
+    p->setPrice(newPrice);
+    cout << "Price of product " << id << " was updated successfully \n";
+}
+
+
+
+void ProductList::updateStock(const string& id, int newStock){
+    Product* p = searchProduct(id);
+    if (p == 0){
+        cout << "Stock not updated: no product found with ID " << id << " \n";
+        return;
+    }
+    if (newStock < 0){
+        cout << "Stock not updated: the stock cannot be negative \n";
+        return;
+    }
+    p->setStock(newStock);
+    cout << "Stock of product " << id << " was updated successfully \n";
+}
+
+
+
+
+void ProductList::updateSizes(const string& id, const string& newSizes){
+
+    Product* p = searchProduct(id);
+    if (p == 0){
+        cout << "Sizes not updated: no product found with ID " << id << " \n";
+        return;
+    }
+    if (!sizesAreValid(newSizes)){
+        cout << "Sizes not updated: sizes must be - or up to 3 letters from S, M, L (example: SML) \n";
+        return;
+    }
+    p->setSizes(newSizes);
+    cout << "Sizes of product " << id << " were updated successfully \n";
+}
