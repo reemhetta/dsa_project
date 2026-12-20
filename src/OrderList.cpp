@@ -3,6 +3,8 @@
 #include "OrderList.h"
 #include "Product.h" 
 #include "Sizes.h"
+#include "ProductList.h"
+
 
 using namespace std;
 
@@ -173,7 +175,7 @@ int OrderList::countByCustomer(int customerID) const{
 
 int OrderList::getNextID(){return nextID++;}
 
-bool OrderList :: purchase(ProductList& products, int customerID)
+bool OrderList::purchase(ProductList& products, int customerID)
 {
     string productID;
     cout << "Enter the ID of the product you would like to order: ";
@@ -258,10 +260,9 @@ bool OrderList :: returnOrder(ProductList& products, int customerID)
 
 
 
-// add this to OrderList.cpp
 
 
-
+// Mohamed
 void OrderList::displayReceipt(int customerID, bool todayOnly) const
 {
     string today = getTodayDate();

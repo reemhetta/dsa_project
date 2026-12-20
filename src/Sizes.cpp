@@ -42,7 +42,6 @@ char chooseSize(const Product& p){
         cout << "Size " << choice << " is not available for " << p.getName() <<" choose from: " << available << endl;
 
 
-
     }
 
 }

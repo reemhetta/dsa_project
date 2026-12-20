@@ -2,7 +2,7 @@
 #ifndef PRODUCTLIST_H
 #define PRODUCTLIST_H
 #include <string>
-#include "product.h"
+#include "Product.h"
 using namespace std;
 
 class ProductList
