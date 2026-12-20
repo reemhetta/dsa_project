@@ -4,6 +4,7 @@
 #include "Product.h" 
 #include "Sizes.h"
 #include "ProductList.h"
+#include <limits>
 
 
 using namespace std;
@@ -57,7 +58,6 @@ Order* OrderList::search(int orderID) const
     {
         if (current->order.getOrderID() == orderID)
         {
-            cout<< "Order Found.\n";
             return &(current->order);
         }
         
@@ -197,6 +197,7 @@ bool OrderList::purchase(ProductList& products, int customerID)
     do{
     cout<< "Enter quantity: ";
     cin >> quantity;
+    readInt();
     if (quantity < 1) cout<< "Invalid quantity.\n";
     else if (product->getStock() < quantity) cout<< "We are sorry there isn't enough stock.\n";
     }while(quantity < 1 || product->getStock() < quantity);
@@ -223,6 +224,7 @@ bool OrderList :: returnOrder(ProductList& products, int customerID)
     int orderID;
     cout << "Enter the order ID: ";
     cin >> orderID;
+    readInt();
 
     Order* order = search(orderID);
     if (order == NULL || order -> getCustomerID() != customerID)
@@ -242,6 +244,7 @@ bool OrderList :: returnOrder(ProductList& products, int customerID)
     do{
         cout<< "Enter quantity to return: ";
         cin >> quantity;
+        readInt();
         if (quantity < 1 || quantity > remainingQty) cout<< "Invalid quantity.\n";  
     }while(quantity < 1 || quantity > remainingQty);
 
@@ -331,4 +334,17 @@ void OrderList::displayReceipt(int customerID, bool todayOnly) const
     else if ( count == 0 ) cout << "No orders to display\n";
     else cout << "Total: " << receiptTotal << " EGP\n";
     cout << "===================================================\n";
+}
+
+int readInt()
+{
+    int value = 0;
+    cin >> value;
+    if (cin.fail())
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return 0;   // 0 is rejected by every check you have
+    }
+    return value;
 }
