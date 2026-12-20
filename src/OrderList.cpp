@@ -9,6 +9,8 @@
 
 using namespace std;
 
+
+
 OrderList::OrderList()
 {
     head = NULL;
@@ -63,7 +65,7 @@ Order* OrderList::search(int orderID) const
         
         current = current->next;
     }
-    cout << "Order Not Found.\n";
+
     return NULL;
 }
 
@@ -175,6 +177,19 @@ int OrderList::countByCustomer(int customerID) const{
 
 int OrderList::getNextID(){return nextID++;}
 
+int readInt()
+{
+    int value = 0;
+    cin >> value;
+    if (cin.fail())
+    {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        return 0;   
+    }
+    return value;
+}
+
 bool OrderList::purchase(ProductList& products, int customerID)
 {
     string productID;
@@ -196,8 +211,7 @@ bool OrderList::purchase(ProductList& products, int customerID)
     int quantity;
     do{
     cout<< "Enter quantity: ";
-    cin >> quantity;
-    readInt();
+    quantity = readInt();
     if (quantity < 1) cout<< "Invalid quantity.\n";
     else if (product->getStock() < quantity) cout<< "We are sorry there isn't enough stock.\n";
     }while(quantity < 1 || product->getStock() < quantity);
@@ -214,8 +228,8 @@ bool OrderList::purchase(ProductList& products, int customerID)
     product ->setStock(stock);
 
     cout<<"Your order has been completed successfully.\n";
-    return true;
-    
+    cout<<"Order Number: "<< orderID << endl;
+    return true;  
 
 }
 
@@ -223,8 +237,7 @@ bool OrderList :: returnOrder(ProductList& products, int customerID)
 {
     int orderID;
     cout << "Enter the order ID: ";
-    cin >> orderID;
-    readInt();
+    orderID = readInt();
 
     Order* order = search(orderID);
     if (order == NULL || order -> getCustomerID() != customerID)
@@ -243,8 +256,7 @@ bool OrderList :: returnOrder(ProductList& products, int customerID)
     int quantity;
     do{
         cout<< "Enter quantity to return: ";
-        cin >> quantity;
-        readInt();
+        quantity = readInt();
         if (quantity < 1 || quantity > remainingQty) cout<< "Invalid quantity.\n";  
     }while(quantity < 1 || quantity > remainingQty);
 
@@ -336,15 +348,3 @@ void OrderList::displayReceipt(int customerID, bool todayOnly) const
     cout << "===================================================\n";
 }
 
-int readInt()
-{
-    int value = 0;
-    cin >> value;
-    if (cin.fail())
-    {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        return 0;   // 0 is rejected by every check you have
-    }
-    return value;
-}
