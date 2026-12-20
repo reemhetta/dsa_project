@@ -61,8 +61,7 @@ bool CustomerList::loginCustomer(string username, string password)
     Node* temp = head;
     while (temp != NULL)
     {
-        if (temp->data.getUsername() == username &&
-            temp->data.getPassword() == password)
+                if (temp->data.checkLogin(username, password))
         {
             currentCustomer = &temp->data;
             cout << "Login successful!" << endl;
@@ -113,7 +112,7 @@ void CustomerList::displayCustomers()
     Node* temp = head;
     while (temp != NULL)
     {
-        temp->data.displayCustomer();
+        temp->data.display();
         temp = temp->next;
     }
 }

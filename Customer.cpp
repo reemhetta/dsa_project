@@ -1,29 +1,17 @@
 #include "Customer.h"
 
-Customer::Customer(){
-    customerID=0;
-    username="";
-    password="";
+Customer::Customer() : user(), customerID(0){}
+
+Customer::Customer(int id, string uname, string pass) : user(uname, pass){
+    customerID = id;
 }
 
-Customer::Customer(int id, string user, string pass){
-    customerID=id;
-    username=user;
-    password=pass;
-}
-
-int Customer::getCustomerID(){
+int Customer::getCustomerID() const{
     return customerID;
 }
 
-string Customer::getUsername(){
-    return username;
-}
 
-string Customer::getPassword(){
-    return password;
-}
-
-void Customer::displayCustomer(){
-    cout<<"ID: "<<customerID<<endl<<"Username: "<<username<<endl;
+void Customer::display() const
+{
+    cout << "ID: " << customerID << "  Username: " << username << endl;
 }
