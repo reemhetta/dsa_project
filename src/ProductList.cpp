@@ -192,8 +192,12 @@ bool ProductList::deleteProduct(const string& id){
         return false;
     }
 
+    string upperId = id;
+    for (int i = 0; i < upperId.length(); i++)
+        upperId[i] = toupper(upperId[i]);
+
     // the product is the first node
-    if (head->data.getId() == id){
+    if (head->data.getId() == upperId){
         Node* temp = head;
         head = head->next;
         delete temp;
@@ -202,7 +206,7 @@ bool ProductList::deleteProduct(const string& id){
 
     Node* cur = head;
     while (cur->next != nullptr){
-        if (cur->next->data.getId() == id){
+        if (cur->next->data.getId() == upperId){
             Node* temp = cur->next;
             cur->next = temp->next;
             delete temp;
