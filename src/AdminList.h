@@ -32,7 +32,7 @@ public:
     AdminList(const AdminList&) = delete;
     AdminList& operator=(const AdminList&) = delete; // delete makes the function forbidden to call directly
 
-    void addadmin(const string& username, const string& password);
+    bool addadmin(const string& username, const string& password);
     bool loginadmin(const string& username, const string& password);
     void logoutadmin();
 

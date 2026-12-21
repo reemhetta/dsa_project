@@ -178,40 +178,31 @@ void ProductList::displayAvailableProducts() const{
 }
 
 
-// Delete a product by ID
-void ProductList::deleteProduct(const string& id){
-    // empty list
-    if (head == nullptr){ 
-        cout << "Product not deleted: there are no products \n";
-        return;  
+// Delete a product by ID. Returns true if it was found and deleted.
+bool ProductList::deleteProduct(const string& id){
+    if (head == nullptr){
+        return false;
     }
 
     // the product is the first node
     if (head->data.getId() == id){
-        
-        Node* temp = head;                        
+        Node* temp = head;
         head = head->next;
         delete temp;
-        cout << "Product " << id << " was deleted successfully \n";
-        return;
+        return true;
     }
-
 
     Node* cur = head;
     while (cur->next != nullptr){
-
         if (cur->next->data.getId() == id){
-
-            Node* temp = cur->next;            
-            cur->next = temp->next;             
+            Node* temp = cur->next;
+            cur->next = temp->next;
             delete temp;
-
-            cout << "Product " << id << " was deleted successfully \n";
-            return;
+            return true;
         }
-        cur = cur->next;                      
+        cur = cur->next;
     }
-    cout << "Product not deleted: no product found with ID " << id << " \n";
+    return false;
 }
 
 
@@ -281,4 +272,31 @@ void ProductList::updateSizes(const string& id, const string& newSizes){
     }
     p->setSizes(newSizes);
     cout << "Sizes of product " << id << " were updated successfully \n";
+}
+
+
+void ProductList::displayLowStock(int threshold) const {
+    bool found = false; // true when first product is found
+    Node *temp = head;
+
+    while (temp!= 0) {
+        if (temp->data.getStock() < threshold) {
+            if (!found) {
+                cout << left << setw(10) << "ID";
+                cout << left << setw(22) << "Name";
+                cout << left << setw(12) << "Price";
+                cout << left << setw(10) << "Stock";
+                cout << "Sizes\n";
+                cout << "---------------------------------------------------------------\n";
+                found= true;
+            }
+
+            temp->data.display();
+        }
+        temp = temp->next;
+    }
+
+    if (!found) {
+        cout << "No products have stock below "<< threshold << endl;
+    }
 }

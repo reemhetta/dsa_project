@@ -6,7 +6,8 @@
 #define DSA_PROJECT_ADMIN_H
 #include <iostream>
 #include "user.h"
-#include "product.h"
+#include "ProductList.h"
+#include "OrderList.h"
 using namespace std;
 
 class admin : public user {
@@ -24,6 +25,8 @@ public:
     void addProduct(ProductList& products) const;
     void adjustProduct(ProductList& products) const;
     void deleteProduct(ProductList& products) const;
+    void lowStockReport(ProductList& products) const;
+    void customerOrderReport(OrderList& orders) const;
 };
 
 
