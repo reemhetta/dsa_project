@@ -1,0 +1,4 @@
+4
+1|customer1|pass1
+2|customer2|pass2
+3|customer3|pass3

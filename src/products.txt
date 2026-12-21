@@ -1,0 +1,13 @@
+3013
+P3001|Espresso|13.00|11|SM
+P3002|Americano|16.00|19|SML
+P3003|Latte|19.00|24|SML
+P3004|Cappuccino|22.00|7|SML
+P3005|Mocha|25.00|14|SML
+P3006|Iced coffee|28.00|23|SML
+P3007|Tea|31.00|6|SML
+P3008|Hot chocolate|34.00|13|SML
+P3009|Croissant|37.00|19|-
+P3010|Muffin|40.00|27|-
+P3011|Cookie|43.00|8|-
+P3012|Bottled water|46.00|17|-
