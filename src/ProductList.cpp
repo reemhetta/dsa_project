@@ -54,11 +54,15 @@ ProductList::~ProductList(){
 
 Product* ProductList::searchProduct(const string& id){
 
+    string upperId = id;
+    for (int i = 0; i < upperId.length(); i++)
+        upperId[i] = toupper(upperId[i]);
+    
     Node* current = head;                  
 
     while (current != 0){
 
-        if (current->data.getId() == id){  
+        if (current->data.getId() == upperId){  
             return &current->data;  
         }  
 
