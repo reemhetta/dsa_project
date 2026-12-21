@@ -4,7 +4,7 @@
 #include "Product.h" 
 #include "Sizes.h"
 #include "ProductList.h"
-#include <limits>
+#include "Input.h"
 
 
 using namespace std;
@@ -120,7 +120,7 @@ void OrderList::displayByCustomer(int customerID) const
         {
             const Order& o = current->order;
 
-            if (!found)   // first match: print the header once
+            if (!found)   
             {
                 cout << left
                      << setw(8)  << "Order"
@@ -177,21 +177,12 @@ int OrderList::countByCustomer(int customerID) const{
 
 int OrderList::getNextID(){return nextID++;}
 
-int readInt()
-{
-    int value = 0;
-    cin >> value;
-    if (cin.fail())
-    {
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        return 0;   
-    }
-    return value;
-}
+
 
 bool OrderList::purchase(ProductList& products, int customerID)
 {
+    products.displayAvailableProducts();
+    cout<< endl;
     string productID;
     cout << "Enter the ID of the product you would like to order: ";
     cin  >> productID;
@@ -211,7 +202,7 @@ bool OrderList::purchase(ProductList& products, int customerID)
     int quantity;
     do{
     cout<< "Enter quantity: ";
-    quantity = readInt();
+    readInt(quantity);
     if (quantity < 1) cout<< "Invalid quantity.\n";
     else if (product->getStock() < quantity) cout<< "We are sorry there isn't enough stock.\n";
     }while(quantity < 1 || product->getStock() < quantity);
@@ -237,7 +228,7 @@ bool OrderList :: returnOrder(ProductList& products, int customerID)
 {
     int orderID;
     cout << "Enter the order ID: ";
-    orderID = readInt();
+    readInt(orderID);
 
     Order* order = search(orderID);
     if (order == NULL || order -> getCustomerID() != customerID)
@@ -256,7 +247,7 @@ bool OrderList :: returnOrder(ProductList& products, int customerID)
     int quantity;
     do{
         cout<< "Enter quantity to return: ";
-        quantity = readInt();
+        readInt(quantity);
         if (quantity < 1 || quantity > remainingQty) cout<< "Invalid quantity.\n";  
     }while(quantity < 1 || quantity > remainingQty);
 
