@@ -20,6 +20,8 @@ private:
     string makeId(); 
     bool sizesAreValid(const string& sizes) const;
 
+    friend class FileManager; 
+
     
 public:
     ProductList();
@@ -34,13 +36,15 @@ public:
     void displayAllProducts() const;
     void displayAvailableProducts() const;
     
-    void deleteProduct(const string& id); 
+    bool deleteProduct(const string& id);
     
  
     void updateName(const string& id, const string& newName);
     void updatePrice(const string& id, double newPrice);
     void updateStock(const string& id, int newStock);
     void updateSizes(const string& id, const string& newSizes);
+
+    void displayLowStock(int threshold) const;
 };
 
 #endif

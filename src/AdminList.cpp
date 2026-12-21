@@ -13,39 +13,74 @@ AdminList::~AdminList() {
     }
 }
 
-void AdminList::addadmin(const string& username, const string& password) {
-    Node* added = new Node(admin(nextadminID,username,password));
+bool AdminList::addadmin(const string& username, const string& password) {
+    if (username == "" || password == "") {
+        cout << "Admin not added: username and password cannot be empty.\n";
+        return false;
+    }
+
+    if (username.find('|') != string::npos || password.find('|') != string::npos) {
+        cout << "Admin not added: username and password cannot contain '|'.\n";
+        return false;
+    }
+
+    // reject a username that already exists
+    Node* current = head;
+    while (current != 0) {
+        if (current->data.getUsername() == username) {
+            cout << "Admin not added: username already exists.\n";
+            return false;
+        }
+        current = current->next;
+    }
+
+    Node* added = new Node(admin(nextadminID, username, password));
     nextadminID++;
 
-    if (head==0){
+    if (head == 0) {
         head = added;
     }
     else {
-        Node*current = head;
-        while (current->next !=0) {
+        current = head;
+        while (current->next != 0) {
             current = current->next;
         }
         current->next = added;
     }
+    return true;
 }
 
 bool AdminList::loginadmin(const string& username, const string& password) {
-    Node* current=head;
-    while (current!=0) {
-        if (current->data.checkLogin(username,password)) {
+    if (currentadmin != 0) {
+        cout << "An admin is already logged in. Log out first.\n";
+        return false;
+    }
+
+    Node* current = head;
+    while (current != 0) {
+        if (current->data.checkLogin(username, password)) {
             currentadmin = &current->data;
+            cout << "Login successful!\n";
             return true;
         }
         current = current->next;
     }
+
+    cout << "Wrong username or password!\n";
     return false;
 }
 
 void AdminList::logoutadmin()
 {
-    currentadmin = 0;
-}
+    if (currentadmin == 0)
+    {
+        cout << "No admin is logged in.\n";
+        return;
+    }
 
+    currentadmin = 0;
+    cout << "Logged out successfully.\n";
+}
 admin* AdminList::getCurrentadmin() const
 {
     return currentadmin;

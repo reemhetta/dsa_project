@@ -5,6 +5,7 @@
 #ifndef DSA_PROJECT_USER_H
 #define DSA_PROJECT_USER_H
 #include <iostream>
+#include <string>
 using namespace std;
 
 class user {

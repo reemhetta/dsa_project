@@ -166,11 +166,11 @@ int OrderList::countByCustomer(int customerID) const{
         current = current -> next;
     }
 
-    if (counter == 0)
-    {
-        cout<< "Customer has no orders.\n";
-    
-    }
+    // if (counter == 0)
+    // {
+    //     cout<< "Customer has no orders.\n";
+    //
+    // }
 
     return counter;
 }
