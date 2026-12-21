@@ -8,14 +8,14 @@ CustomerList::CustomerList(){
 
 void CustomerList::registerCustomer(string username, string password){
     //username valid??
-    if(username=="" || username.find(' ') != string::npos){
-        cout<<"Invalid username!!! cannot be empty or contain spaces."<<endl;
+    if(username=="" || username.find(' ') != string::npos || username.find('|') != string::npos){
+        cout<<"Invalid username!!! cannot be empty or contain spaces or '|'."<<endl;
         return;
     }
 
     //password valid??
-    if(password.length() < 4 || password.find(' ') != string::npos){
-        cout<<"Invalid password!!! Use at least 4 characters and no spaces." <<endl;
+    if(password.length() < 4 || password.find(' ') != string::npos || password.find('|') != string::npos){
+        cout<<"Invalid password!!! Use at least 4 characters, no spaces and no '|'." <<endl;
         return;
     }
 

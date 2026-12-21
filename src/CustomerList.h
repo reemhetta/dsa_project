@@ -18,6 +18,7 @@ private:
     int nextCustomerID;
 
     Customer* currentCustomer;
+    friend class FileManager;
 
 public:
 

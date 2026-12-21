@@ -19,6 +19,11 @@ bool AdminList::addadmin(const string& username, const string& password) {
         return false;
     }
 
+    if (username.find('|') != string::npos || password.find('|') != string::npos) {
+        cout << "Admin not added: username and password cannot contain '|'.\n";
+        return false;
+    }
+
     // reject a username that already exists
     Node* current = head;
     while (current != 0) {
@@ -55,18 +60,27 @@ bool AdminList::loginadmin(const string& username, const string& password) {
     while (current != 0) {
         if (current->data.checkLogin(username, password)) {
             currentadmin = &current->data;
+            cout << "Login successful!\n";
             return true;
         }
         current = current->next;
     }
+
+    cout << "Wrong username or password!\n";
     return false;
 }
 
 void AdminList::logoutadmin()
 {
-    currentadmin = 0;
-}
+    if (currentadmin == 0)
+    {
+        cout << "No admin is logged in.\n";
+        return;
+    }
 
+    currentadmin = 0;
+    cout << "Logged out successfully.\n";
+}
 admin* AdminList::getCurrentadmin() const
 {
     return currentadmin;

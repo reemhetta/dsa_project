@@ -20,6 +20,8 @@ private:
     string makeId(); 
     bool sizesAreValid(const string& sizes) const;
 
+    friend class FileManager; 
+
     
 public:
     ProductList();

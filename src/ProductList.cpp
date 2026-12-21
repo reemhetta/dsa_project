@@ -101,6 +101,10 @@ void ProductList::addProduct(const string& name, double price, int stock, const 
         cout << "Product not added: the name cannot be empty \n";
         return;
     }
+    if (name.find('|') != string::npos){
+        cout << "Product not added: the name cannot contain '|' \n";
+        return;
+    }
     if (price <= 0){
         cout << "Product not added: the price must be greater than 0 \n";
         return;
@@ -218,7 +222,11 @@ void ProductList::updateName(const string& id, const string& newName){
     if (newName == ""){
         cout << "Name not updated: the name cannot be empty \n";
         return;
-    }               
+    }
+    if (newName.find('|') != string::npos){
+        cout << "Name not updated: the name cannot contain '|' \n";
+        return;
+    }
     p->setName(newName);
     cout << "Name of product " << id << " was updated successfully \n";
 }
